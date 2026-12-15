@@ -1,17 +1,6 @@
-const menuButton = document.querySelector(".menu-button");
-const navLinks = document.querySelector(".nav-links");
-
-menuButton.addEventListener("click", () => {
-  const isOpen = navLinks.classList.toggle("open");
-  menuButton.setAttribute("aria-expanded", String(isOpen));
-  menuButton.setAttribute("aria-label", isOpen ? "Zavrieť menu" : "Otvoriť menu");
-});
-
 document.querySelectorAll("[data-scroll]").forEach((button) => {
   button.addEventListener("click", () => {
     document.getElementById(button.dataset.scroll)?.scrollIntoView({ behavior: "smooth" });
-    navLinks.classList.remove("open");
-    menuButton.setAttribute("aria-expanded", "false");
   });
 });
 
@@ -65,8 +54,8 @@ const heroImageVariants = {
   simpsons: {
     src: "./images/Simpsons-Style Family at Sunset (1).png",
     alt: "Kreslená Simpsonovská podoba Simy, Ľuboša a ich syna pri západe slnka",
-    watch: { x: 0.6, y: 0.87 },
-    earring: { x: 0.243, y: 0.302 },
+    watch: { x: 0.619, y: 0.665 },
+    earring: { x: 0.189, y: 0.324 },
   },
 };
 let currentHeroVariant = "family";
@@ -81,23 +70,24 @@ function getObjectPositionFraction(value) {
 
 function updateHeroHotspot() {
   heroHotspotFrame = null;
-  if (!heroImage.complete || !heroImage.naturalWidth || !heroImage.naturalHeight) return;
-
+  const displayImage =
+    currentHeroVariant === "simpsons" ? hero.querySelector(".hero-foreground") : heroImage;
+  if (!displayImage.complete || !displayImage.naturalWidth || !displayImage.naturalHeight) return;
   const variant = heroImageVariants[currentHeroVariant];
   const heroBounds = hero.getBoundingClientRect();
-  const imageBounds = heroImage.getBoundingClientRect();
-  const width = heroImage.clientWidth;
-  const height = heroImage.clientHeight;
-  const imageStyle = getComputedStyle(heroImage);
+  const imageBounds = displayImage.getBoundingClientRect();
+  const width = displayImage.clientWidth;
+  const height = displayImage.clientHeight;
+  const imageStyle = getComputedStyle(displayImage);
   const objectPosition = imageStyle.objectPosition.split(/\s+/);
   const positionX = getObjectPositionFraction(objectPosition[0]);
   const positionY = getObjectPositionFraction(objectPosition[1] || "50%");
   const imageScale =
     imageStyle.objectFit === "contain"
-      ? Math.min(width / heroImage.naturalWidth, height / heroImage.naturalHeight)
-      : Math.max(width / heroImage.naturalWidth, height / heroImage.naturalHeight);
-  const renderedWidth = heroImage.naturalWidth * imageScale;
-  const renderedHeight = heroImage.naturalHeight * imageScale;
+      ? Math.min(width / displayImage.naturalWidth, height / displayImage.naturalHeight)
+      : Math.max(width / displayImage.naturalWidth, height / displayImage.naturalHeight);
+  const renderedWidth = displayImage.naturalWidth * imageScale;
+  const renderedHeight = displayImage.naturalHeight * imageScale;
   heroHotspots.forEach((hotspot) => {
     const target = variant[hotspot.dataset.hotspot];
     const imageX =
@@ -130,12 +120,14 @@ function scheduleHeroHotspotUpdate() {
 function toggleHeroImage() {
   currentHeroVariant = currentHeroVariant === "family" ? "simpsons" : "family";
   const variant = heroImageVariants[currentHeroVariant];
+  document.body.classList.toggle("simpsons-mode", currentHeroVariant === "simpsons");
   heroImage.src = variant.src;
   heroImage.alt = variant.alt;
   heroHotspots.forEach((hotspot) => {
     hotspot.setAttribute("aria-pressed", String(currentHeroVariant === "simpsons"));
   });
   scheduleHeroHotspotUpdate();
+  startHeartRain();
 }
 
 heroHotspots.forEach((hotspot) => {
@@ -143,5 +135,114 @@ heroHotspots.forEach((hotspot) => {
 });
 
 heroImage.addEventListener("load", scheduleHeroHotspotUpdate);
+hero.querySelector(".hero-foreground").addEventListener("load", scheduleHeroHotspotUpdate);
 window.addEventListener("resize", scheduleHeroHotspotUpdate, { passive: true });
 scheduleHeroHotspotUpdate();
+
+function startHeartRain() {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  document.querySelector(".heart-rain")?.remove();
+
+  const heartRain = document.createElement("div");
+  heartRain.className = "heart-rain";
+  heartRain.setAttribute("aria-hidden", "true");
+  document.body.appendChild(heartRain);
+
+  const isSimpsons = document.body.classList.contains("simpsons-mode");
+  for (let index = 0; index < 50; index += 1) {
+    const colorVariant = index % 7 === 0 ? " gold" : index % 5 === 0 ? " pink" : "";
+    const size = isSimpsons ? 18 + Math.random() * 14 : 8 + Math.random() * 12;
+    const left = 1 + Math.random() * 98;
+    const duration = 3.8 + Math.random() * 3.8;
+    const delay = Math.random() * 1.4;
+    const leftSway = -24 + Math.random() * 48;
+    const rightSway = -24 + Math.random() * 48;
+    const drift = -32 + Math.random() * 64;
+
+    const fallingObject = isSimpsons ? document.createElement("img") : document.createElement("span");
+    fallingObject.className = isSimpsons ? "falling-donut" : `falling-heart${colorVariant}`;
+    fallingObject.style.left = `${left}vw`;
+    fallingObject.style.setProperty("--heart-duration", `${duration}s`);
+    fallingObject.style.setProperty("--heart-delay", `${delay}s`);
+    fallingObject.style.setProperty("--heart-sway-left", `${leftSway}px`);
+    fallingObject.style.setProperty("--heart-sway-right", `${rightSway}px`);
+    fallingObject.style.setProperty("--heart-drift", `${drift}px`);
+
+    if (isSimpsons) {
+      fallingObject.src = "./images/donut.png";
+      fallingObject.alt = "";
+      fallingObject.draggable = false;
+      fallingObject.style.width = `${size}px`;
+    } else {
+      fallingObject.textContent = "♥";
+      fallingObject.style.fontSize = `${size}px`;
+    }
+
+    heartRain.appendChild(fallingObject);
+  }
+
+  window.setTimeout(() => heartRain.remove(), 9000);
+}
+
+startHeartRain();
+window.setInterval(startHeartRain, 60 * 1000);
+
+const countdown = document.querySelector(".countdown");
+if (countdown) {
+  const ceremonyDate = new Date("2027-04-23T14:00:00+02:00");
+  const countdownUnits = [
+    ["days", 24 * 60 * 60],
+    ["hours", 60 * 60],
+    ["minutes", 60],
+    ["seconds", 1],
+  ];
+
+  function updateCountdown() {
+    let remainingSeconds = Math.max(0, Math.floor((ceremonyDate.getTime() - Date.now()) / 1000));
+
+    countdownUnits.forEach(([unit, secondsPerUnit]) => {
+      const value = Math.floor(remainingSeconds / secondsPerUnit);
+      remainingSeconds %= secondsPerUnit;
+      countdown.querySelector(`[data-countdown-${unit}]`).textContent =
+        String(value).padStart(2, "0");
+    });
+
+    if (ceremonyDate.getTime() <= Date.now()) {
+      countdown.querySelector(".countdown-label").textContent = "Dnes si povieme áno";
+    }
+  }
+
+  updateCountdown();
+  window.setInterval(updateCountdown, 1000);
+}
+
+const album = document.querySelector(".album");
+if (album) {
+  const thumbnails = [...album.querySelectorAll(".album-thumbnail")];
+  const mainImage = album.querySelector(".album-main-image");
+  const counter = album.querySelector(".album-count");
+  let currentPhoto = 0;
+
+  function showAlbumPhoto(index) {
+    currentPhoto = (index + thumbnails.length) % thumbnails.length;
+    const thumbnail = thumbnails[currentPhoto];
+
+    mainImage.src = thumbnail.querySelector("img").src;
+    mainImage.alt = `Spoločná fotografia ${currentPhoto + 1}`;
+    counter.textContent = `${String(currentPhoto + 1).padStart(2, "0")} / ${String(thumbnails.length).padStart(2, "0")}`;
+    thumbnails.forEach((item, itemIndex) => {
+      item.setAttribute("aria-pressed", String(itemIndex === currentPhoto));
+    });
+  }
+
+  thumbnails.forEach((thumbnail, index) => {
+    thumbnail.addEventListener("click", () => showAlbumPhoto(index));
+  });
+  album.querySelector("[data-album-previous]").addEventListener("click", () => {
+    showAlbumPhoto(currentPhoto - 1);
+  });
+  album.querySelector("[data-album-next]").addEventListener("click", () => {
+    showAlbumPhoto(currentPhoto + 1);
+  });
+}

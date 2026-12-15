@@ -6,29 +6,17 @@
     <meta name="theme-color" content="#263128" />
     <meta name="description" content="Sima a Ľuboš vás pozývajú osláviť ich svadbu v Toskánsku." />
     <title>Sima & Ľuboš — Svadba 2027</title>
-    <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./styles.css?v=21" />
   </head>
   <body>
     <main>
-      <header class="site-header">
-        <button class="monogram" type="button" data-scroll="home" aria-label="Späť na začiatok">
-          S <span>&amp;</span> Ľ
-        </button>
-        <nav class="nav-links" aria-label="Hlavná navigácia">
-          <button type="button" data-scroll="story">Náš príbeh</button>
-          <button type="button" data-scroll="details">Svadobný deň</button>
-          <button type="button" data-scroll="travel">Miesto</button>
-          <button type="button" data-scroll="registry">Dary</button>
-        </nav>
-        <button class="menu-button" type="button" aria-label="Otvoriť menu" aria-expanded="false">
-          <span></span>
-          <span></span>
-        </button>
-      </header>
-
       <section id="home" class="hero">
-        <img src="./images/family-wedding.jpg" alt="Sima, Ľuboš a ich syn pri západe slnka" />
+        <img class="hero-image" src="./images/family-wedding.jpg" alt="Sima, Ľuboš a ich syn pri západe slnka" />
         <div class="hero-shade"></div>
+        <div class="simpsons-flight" aria-hidden="true">
+          <img src="./images/lietadlo.png" alt="" />
+        </div>
+        <img class="hero-foreground" src="./images/Firefly.png" alt="" aria-hidden="true" />
         <button
           class="hero-hotspot"
           data-hotspot="watch"
@@ -46,18 +34,19 @@
           hidden
         ></button>
         <div class="hero-copy">
-          <p class="eyebrow light">Spolu s našou malou rodinou</p>
-          <h1>Sima <i>&amp;</i> Ľuboš</h1>
-          <div class="hero-meta">
-            <span>23. apríla 2027</span>
-            <b></b>
-            <span>Mestký úrad</span>
-            <b></b>
-            <span>Považská bystrica</span>
+          <div class="hero-copy-panel">
+            <h1>Sima <i>&amp;</i> Ľuboš</h1>
+            <div class="hero-meta">
+              <span>23. apríla 2027 14:00</span>
+              <b></b>
+              <span>Mestký úrad</span>
+              <b></b>
+              <span>Považská bystrica</span>
+            </div>
           </div>
         </div>
         <button class="scroll-cue" type="button" data-scroll="story" aria-label="Objaviť náš príbeh">
-          <span>Náš príbeh</span>
+          
           <i></i>
         </button>
       </section>
@@ -99,34 +88,123 @@
       </section>
 
       <section id="details" class="details section">
-        <div class="section-heading">
-          <p class="eyebrow">Svadobný deň</p>
-          <h2>23. apríla 2027</h2>
-          <p>Veľmi sa tešíme, že tento výnimočný deň prežijete spolu s nami.</p>
+        <div class="details-frame">
+          <div class="section-heading">
+            <p class="eyebrow">Svadobný deň</p>
+            <h2>23. apríla 2027</h2>
+            <p>Veľmi sa tešíme, že tento výnimočný deň prežijete spolu s nami.</p>
+          </div>
+          <div class="countdown" aria-label="Odpočítavanie do svadobného obradu">
+            <p class="countdown-label">Do chvíle, keď si povieme áno</p>
+            <div class="countdown-grid" aria-live="off">
+              <div class="countdown-unit"><span data-countdown-days>—</span><small>dní</small></div>
+              <div class="countdown-unit"><span data-countdown-hours>—</span><small>hodín</small></div>
+              <div class="countdown-unit"><span data-countdown-minutes>—</span><small>minút</small></div>
+              <div class="countdown-unit"><span data-countdown-seconds>—</span><small>sekúnd</small></div>
+            </div>
+            <p class="countdown-note">Obrad sa začína o 14:00</p>
+          </div>
+          <div class="schedule">
+            <article class="schedule-item">
+              <p>14:00</p>
+              <h3>Svadobný obrad</h3>
+              <small>Mestský úrad Považská Bystrica</small>
+              <address>Centrum 2/3<br />017 01 Považská Bystrica</address>
+              <a class="text-link" href="https://www.google.com/maps/search/?api=1&amp;query=Mestsk%C3%BD+%C3%BArad+Pova%C5%BEsk%C3%A1+Bystrica%2C+Centrum+2%2F3" target="_blank" rel="noreferrer">Otvoriť mapu <span aria-hidden="true">↗</span></a>
+            </article>
+            <article class="schedule-item">
+              <p>Po obrade</p>
+              <h3>Svadobná hostina</h3>
+              <small>Food &amp; Beer Hradňanka</small>
+              <address>Predmier 345<br />013 51 Predmier</address>
+              <a class="text-link" href="https://www.google.com/maps/search/?api=1&amp;query=Food+%26+Beer+Hrad%C5%88anka%2C+Predmier+345%2C+013+51+Predmier" target="_blank" rel="noreferrer">Otvoriť mapu <span aria-hidden="true">↗</span></a>
+            </article>
+          </div>
         </div>
-        <div class="schedule">
-          <article class="schedule-item"><p>O druhej</p><h3>Obrad</h3><small>Mestký úrad Považská bystrica</small></article>
-          
-          <article class="schedule-item"><p>Oslava pokračuje</p><h3>Svadobná hostina</h3><small>Reštaurácia Hradňanka</small></article>
-        </div>
-        <div class="dress-note"><span>Oblečenie</span><p>Oblečte sa slávnostne a tak, aby ste sa cítili príjemne. Najdôležitejšie je, aby sme si náš spoločný deň užili v dobrej nálade.</p></div>
       </section>
 
       <section id="travel" class="venue section">
         <div class="venue-image" role="img" aria-label="Toskánska vila a záhrady"></div>
         <div class="venue-copy">
           <p class="eyebrow">Miesto svadby</p>
-          <h2>Reštaurácia<br />Hradňanka</h2>
+          <h2>Food &amp; Beer<br />Hradňanka</h2>
           <p>Príjemná atmosféra, priestranná sála s terasou, nádherná záhrada s vonkajším barom a detským ihriskom,</p>
-          <div class="venue-address"><span>Miesto Predmier 345</span></div>
-          <a class="text-link" href="https://maps.google.com/?q=Cortona,+Tuscany,+Italy" target="_blank" rel="noreferrer">Otvoriť v mapách <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M14 7l5 5-5 5"></path></svg></a>
+          <div class="venue-address"><span>Predmier 345</span><span>013 51 Predmier</span></div>
+          <a class="text-link" href="https://www.google.com/maps/search/?api=1&amp;query=Food+%26+Beer+Hrad%C5%88anka%2C+Predmier+345%2C+013+51+Predmier" target="_blank" rel="noreferrer">Otvoriť v mapách <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M14 7l5 5-5 5"></path></svg></a>
         </div>
+      </section>
+
+      <section class="attire section">
+        <p class="eyebrow">Svadobný dress code</p>
+        <h2>Slávnostne a s pohodou.</h2>
+        <p>Oblečte sa slávnostne a tak, aby ste sa cítili príjemne. Najdôležitejšie je, aby sme si náš spoločný deň užili v dobrej nálade.</p>
       </section>
 
       <section id="registry" class="registry section">
         <p class="eyebrow">Malá poznámka k darom</p>
-        <h2>Vaša prítomnosť je<br />ten najkrajší dar.</h2>
-        <p>To, že tento deň prežijete s nami, je všetko, čo si želáme. Ak nás predsa len chcete obdarovať, poteší nás finančný príspevok do spoločného začiatku. Prosíme, nenoste nám hmotné dary ani kvety – vaša prítomnosť nám úplne stačí.</p>
+        <h2>Vaša prítomnosť je ten najkrajší dar.</h2>
+        <p>To, že tento deň prežijete s nami, je všetko, čo si želáme. Keďže spolu už dlhšie bývame a domácnosť máme zariadenú, hmotné dary sa nám nehodia. Ak nás predsa len chcete obdarovať, poteší nás finančný príspevok na naše spoločné plány.</p>
+        <p>Prosíme, nenoste nám kvety ani hmotné dary – vaša prítomnosť nám úplne stačí.</p>
+        <div class="registry-icons" aria-label="Kvety a hmotné dary nie, finančný príspevok áno">
+          <figure>
+            <img src="./images/registry-no-flowers.png" alt="Prečiarknutá kytica kvetov" />
+            <figcaption>Bez kvetov</figcaption>
+          </figure>
+          <figure>
+            <img src="./images/registry-no-gifts.png" alt="Prečiarknutý darčekový balíček" />
+            <figcaption>Bez darčekov</figcaption>
+          </figure>
+          <figure>
+            <img src="./images/registry-money.png" alt="Bankovky s fajkou potvrdenia" />
+            <figcaption>Finančný dar poteší</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section id="album" class="album section">
+        <div class="album-heading">
+          <p class="eyebrow">Naše spoločné chvíle</p>
+          <h2>Náš spoločný album.</h2>
+          <p>Malý výber spomienok z nášho života.</p>
+        </div>
+        <div class="album-slider" aria-roledescription="carousel" aria-label="Album spoločných fotografií">
+          <div class="album-slide">
+            <img class="album-main-image" src="./images/galeria/galeria1.webp" alt="Spoločná fotografia 1" />
+            <button class="album-arrow album-arrow-previous" type="button" aria-label="Predchádzajúca fotografia" data-album-previous>
+              <span aria-hidden="true">‹</span>
+            </button>
+            <button class="album-arrow album-arrow-next" type="button" aria-label="Nasledujúca fotografia" data-album-next>
+              <span aria-hidden="true">›</span>
+            </button>
+          </div>
+          <p class="album-count" aria-live="polite">01 / 08</p>
+        </div>
+        <div class="album-thumbnails" role="group" aria-label="Všetky fotografie v albume">
+          <button class="album-thumbnail" type="button" aria-label="Zobraziť fotografiu 1" aria-pressed="true">
+            <img src="./images/galeria/galeria1.webp" alt="" loading="lazy" />
+          </button>
+          <button class="album-thumbnail" type="button" aria-label="Zobraziť fotografiu 2" aria-pressed="false">
+            <img src="./images/galeria/galeria2.webp" alt="" loading="lazy" />
+          </button>
+          <button class="album-thumbnail" type="button" aria-label="Zobraziť fotografiu 3" aria-pressed="false">
+            <img src="./images/galeria/galeria3.webp" alt="" loading="lazy" />
+          </button>
+          <button class="album-thumbnail" type="button" aria-label="Zobraziť fotografiu 4" aria-pressed="false">
+            <img src="./images/galeria/galeria4.webp" alt="" loading="lazy" />
+          </button>
+          <button class="album-thumbnail" type="button" aria-label="Zobraziť fotografiu 5" aria-pressed="false">
+            <img src="./images/galeria/galeria5.webp" alt="" loading="lazy" />
+          </button>
+          <button class="album-thumbnail" type="button" aria-label="Zobraziť fotografiu 6" aria-pressed="false">
+            <img src="./images/galeria/galeria6.webp" alt="" loading="lazy" />
+          </button>
+          <button class="album-thumbnail" type="button" aria-label="Zobraziť fotografiu 7" aria-pressed="false">
+            <img src="./images/galeria/galeria7.webp" alt="" loading="lazy" />
+          </button>
+          <button class="album-thumbnail" type="button" aria-label="Zobraziť fotografiu 8" aria-pressed="false">
+            <img src="./images/galeria/galeria8.webp" alt="" loading="lazy" />
+          </button>
+        </div>
       </section>
 
       <section class="final-call">
@@ -139,7 +217,7 @@
         <p>Sima &amp; Ľuboš</p>
       </footer>
     </main>
-    <script src="./script.js"></script>
+    <script src="./script.js?v=9"></script>
   </body>
 </html>
 
