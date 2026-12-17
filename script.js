@@ -41,6 +41,28 @@ window.addEventListener("scroll", scheduleTimelineUpdate, { passive: true });
 window.addEventListener("resize", scheduleTimelineUpdate, { passive: true });
 scheduleTimelineUpdate();
 
+const revealTargets = document.querySelectorAll(
+  ".timeline-heading, .timeline-item, .section-heading, .venue-image, .venue-copy, .attire, .registry, .registry-icons figure, .album-heading",
+);
+if (!reducedMotion.matches && "IntersectionObserver" in window) {
+  const revealObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+
+        entry.target.classList.add("is-visible");
+        revealObserver.unobserve(entry.target);
+      });
+    },
+    { threshold: 0.12, rootMargin: "0px 0px -24px 0px" },
+  );
+
+  revealTargets.forEach((target) => {
+    target.classList.add("scroll-reveal");
+    revealObserver.observe(target);
+  });
+}
+
 const hero = document.querySelector(".hero");
 const heroImage = hero.querySelector("img");
 const heroHotspots = [...hero.querySelectorAll(".hero-hotspot")];
@@ -227,8 +249,14 @@ if (album) {
   function showAlbumPhoto(index) {
     currentPhoto = (index + thumbnails.length) % thumbnails.length;
     const thumbnail = thumbnails[currentPhoto];
+    const nextImageSource = thumbnail.querySelector("img").src;
 
-    mainImage.src = thumbnail.querySelector("img").src;
+    if (mainImage.src !== nextImageSource) {
+      mainImage.classList.remove("is-changing");
+      mainImage.src = nextImageSource;
+      void mainImage.offsetWidth;
+      mainImage.classList.add("is-changing");
+    }
     mainImage.alt = `Spoločná fotografia ${currentPhoto + 1}`;
     counter.textContent = `${String(currentPhoto + 1).padStart(2, "0")} / ${String(thumbnails.length).padStart(2, "0")}`;
     thumbnails.forEach((item, itemIndex) => {
